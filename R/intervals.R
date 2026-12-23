@@ -13,7 +13,8 @@
 #'   * "kstest" an `htest` object from [stats::ks.test()] giving the result of a
 #'     one-sample Kolmogorov-Smirnov test.
 #'   * "shapirotest" an `htest` object from [stats::shapiro.test()] giving the
-#'     result of a Shapiro-Wilk normality test.
+#'     result of a Shapiro-Wilk normality test, or `NA` if the test could not
+#'     be computed (e.g. fewer than 3 intervals).
 #'   * "comp_name" a string giving the name of the interval's input composite.
 #'   * "event_range" an integer vector giving the year range (min, max) of
 #'     events used to create this intervals.
@@ -64,7 +65,10 @@ intervals <- function(comp, densfun = "weibull") {
     x$fitdistr$estimate
   )
   x$kstest <- do.call(stats::ks.test, kstest_args)
-  x$shapirotest <- stats::shapiro.test(x$intervals)
+  x$shapirotest <- tryCatch(
+    stats::shapiro.test(x$intervals),
+    error = function(e) NA
+  )
   x$comp_name <- series_names(comp)
   x$event_range <- range(unlist(get_event_years(comp)))
   x

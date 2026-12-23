@@ -43,3 +43,19 @@ test_that("Plotting intervals works", {
   expect_is(p, "ggplot")
 })
 
+test_that("intervals() handles composites with 3 fire events", {
+  comp_3 <- composite(
+    fhx(
+      year = c(1800, 1810, 1825, 1850),
+      series = rep("a", 4),
+      rec_type = c("pith_year", "unknown_fs", "unknown_fs", "unknown_fs")
+    ),
+    filter_min_rec = 1
+  )
+  interv <- intervals(comp_3)
+  expect_true(is_intervals(interv))
+  expect_equal(mean(interv), 20)
+  expect_true(is.na(interv$shapirotest))
+  expect_true(inherits(TEST_INTER$shapirotest, "htest"))
+})
+

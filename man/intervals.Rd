@@ -23,7 +23,8 @@ density function fit.
 \item "kstest" an \code{htest} object from \code{\link[stats:ks.test]{stats::ks.test()}} giving the result of a
 one-sample Kolmogorov-Smirnov test.
 \item "shapirotest" an \code{htest} object from \code{\link[stats:shapiro.test]{stats::shapiro.test()}} giving the
-result of a Shapiro-Wilk normality test.
+result of a Shapiro-Wilk normality test, or \code{NA} if the test could not
+be computed (e.g. fewer than 3 intervals).
 \item "comp_name" a string giving the name of the interval's input composite.
 \item "event_range" an integer vector giving the year range (min, max) of
 events used to create this intervals.
